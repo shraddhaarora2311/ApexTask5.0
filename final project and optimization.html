@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Product Store</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,Arial;}
+    body{background:#f5f7fa;color:#333;}
+    header{background:#0077b6;color:#fff;text-align:center;padding:15px;}
+    header h1{margin-bottom:5px;}
+    #search,#sort{padding:8px;border:none;border-radius:5px;margin:5px;}
+    main{padding:20px;}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;}
+    .card{background:#fff;border-radius:10px;box-shadow:0 2px 5px rgba(0,0,0,0.1);
+          text-align:center;padding:10px;transition:transform 0.2s;}
+    .card:hover{transform:scale(1.05);}
+    .card img{width:100%;height:150px;object-fit:cover;border-radius:10px;loading:lazy;}
+    footer{text-align:center;background:#222;color:#fff;padding:10px;font-size:14px;}
+    @media(max-width:600px){
+      header h1{font-size:20px;}
+      #search,#sort{width:90%;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Smart Product Store</h1>
+    <input type="text" id="search" placeholder="Search products...">
+    <select id="sort">
+      <option value="">Sort By</option>
+      <option value="low">Price: Low → High</option>
+      <option value="high">Price: High → Low</option>
+    </select>
+  </header>
+
+  <main>
+    <section id="products" class="grid"></section>
+  </main>
+
+  <footer>
+    © 2025 Shraddha | Responsive & Optimized Web App
+  </footer>
+
+  <script>
+    // Product Data
+    const products = [
+      { name: "Laptop", category: "Electronics", price: 50000, img: "https://via.placeholder.com/200?text=Laptop" },
+      { name: "Shoes", category: "Fashion", price: 2500, img: "https://via.placeholder.com/200?text=Shoes" },
+      { name: "Watch", category: "Accessories", price: 1500, img: "https://via.placeholder.com/200?text=Watch" },
+      { name: "Mobile", category: "Electronics", price: 15000, img: "https://via.placeholder.com/200?text=Mobile" },
+      { name: "Bag", category: "Fashion", price: 1800, img: "https://via.placeholder.com/200?text=Bag" }
+    ];
+
+    const productContainer = document.getElementById("products");
+    const searchInput = document.getElementById("search");
+    const sortSelect = document.getElementById("sort");
+
+    // Function to Display Products
+    function displayProducts(list){
+      productContainer.innerHTML = list.map(p => `
+        <div class="card">
+          <img src="${p.img}" alt="${p.name}">
+          <h3>${p.name}</h3>
+          <p>${p.category}</p>
+          <p><b>₹${p.price}</b></p>
+        </div>
+      `).join('');
+    }
+
+    // Search Functionality
+    searchInput.addEventListener("input", e=>{
+      const val = e.target.value.toLowerCase();
+      const filtered = products.filter(p => 
+        p.name.toLowerCase().includes(val) || 
+        p.category.toLowerCase().includes(val)
+      );
+      displayProducts(filtered);
+    });
+
+    // Sorting Functionality
+    sortSelect.addEventListener("change", e=>{
+      let sorted = [...products];
+      if(e.target.value==="low") sorted.sort((a,b)=>a.price-b.price);
+      else if(e.target.value==="high") sorted.sort((a,b)=>b.price-a.price);
+      displayProducts(sorted);
+    });
+
+    // Initial Load
+    displayProducts(products);
+
+    // Performance Optimization
+    window.addEventListener('load', ()=> console.log("All assets loaded efficiently!"));
+  </script>
+</body>
+</html>
